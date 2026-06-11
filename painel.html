@@ -35,6 +35,10 @@
       .amx-thead { display: none !important; }
       .amx-prow { grid-template-columns: 1fr auto !important; gap: 10px !important; padding: 14px !important; }
       .amx-prow .amx-pcat, .amx-prow .amx-pstock { display: none !important; }
+      .amx-prow .amx-pprice { grid-column: 1; margin-left: 58px; }
+      .amx-prow .amx-pactions { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+      .amx-product-form-fields { grid-template-columns: 1fr !important; }
+      .amx-product-form-fields > * { grid-column: 1 !important; min-width: 0; }
     }
     @media (max-width: 520px) {
       .amx-main { padding: 16px 12px 40px !important; }
@@ -47,6 +51,16 @@
       .amx-chart-head { align-items: flex-start !important; flex-wrap: wrap; }
       .amx-row > * { min-width: 0 !important; flex-basis: 100% !important; }
       .amx-card { border-radius: 16px; }
+      .amx-product-modal { width: calc(100vw - 16px) !important; max-height: calc(100dvh - 16px) !important; border-radius: 16px !important; }
+      .amx-product-form-head { padding: 14px !important; }
+      .amx-product-form-head .amx-form-subtitle { display: none; }
+      .amx-product-form-body { padding: 14px !important; gap: 16px !important; }
+      .amx-product-preview { width: min(260px, 100%); margin: 0 auto; position: static !important; }
+      .amx-product-form-foot { padding: 12px 14px !important; align-items: stretch !important; flex-direction: column; }
+      .amx-product-form-foot > span { display: none; }
+      .amx-product-form-actions { display: grid !important; grid-template-columns: 1fr 1fr; }
+      .amx-product-form-actions .amx-btn { min-width: 0; padding-left: 10px; padding-right: 10px; }
+      .amx-settings-status { align-items: flex-start !important; gap: 12px !important; }
     }
     @media print {
       body * { visibility: hidden !important; }

@@ -28,6 +28,29 @@
       .amx-store-head { padding: 12px !important; gap: 10px !important; }
       .amx-store-head .amx-btn { padding: 10px 12px !important; }
       .amx-panel-link { bottom: 86px !important; left: 12px !important; }
+      .amx-checkout-head { padding: 12px 14px !important; gap: 10px !important; }
+      .amx-checkout-secure { display: none !important; }
+      .amx-checkout-body { padding: 16px 12px 40px !important; gap: 14px !important; }
+      .amx-checkout-section { padding: 17px 14px !important; }
+      .amx-checkout-fields { grid-template-columns: minmax(0, 1fr) !important; }
+      .amx-checkout-fields > * { grid-column: 1 !important; min-width: 0; }
+      .amx-segmented { display: grid !important; grid-template-columns: 1fr 1fr; width: 100%; border-radius: 14px !important; }
+      .amx-segmented button { min-width: 0; padding: 9px 8px !important; line-height: 1.2; }
+      .amx-pay-option { padding: 12px !important; gap: 10px !important; }
+      .amx-pix-box { align-items: flex-start !important; gap: 12px !important; }
+      .amx-pix-code { width: 72px !important; height: 72px !important; }
+      .amx-checkout-summary { position: static !important; }
+      .amx-product-modal { width: calc(100vw - 20px) !important; max-height: calc(100dvh - 20px) !important; border-radius: 18px !important; }
+      .amx-success { width: calc(100vw - 20px) !important; padding: 24px 16px !important; border-radius: 18px !important; }
+      .amx-success-actions { flex-direction: column; }
+      .amx-success-actions .amx-btn { width: 100%; }
+    }
+    @media (max-width: 380px) {
+      .amx-store-head { gap: 7px !important; }
+      .amx-store-head .amx-btn { padding: 9px 10px !important; }
+      .amx-store-head .amx-btn svg { width: 18px; height: 18px; }
+      .amx-segmented { grid-template-columns: 1fr; }
+      .amx-pix-box { flex-direction: column; }
     }
   </style>
 </head>

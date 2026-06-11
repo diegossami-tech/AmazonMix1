@@ -1,10 +1,26 @@
 /* Amazon Mix — Painel: app (shell + roteamento) */
 
 function PanelApp() {
-  const [active, setActive] = useState(() => localStorage.getItem('amx_panel') || 'dash');
+  const tabs = ['dash', 'pedidos', 'produtos', 'ajustes'];
+  const [active, setActive] = useState(() => {
+    const hash = location.hash.slice(1);
+    const saved = localStorage.getItem('amx_panel');
+    return tabs.includes(hash) ? hash : (tabs.includes(saved) ? saved : 'dash');
+  });
   const [orders, setOrders] = useState(() => AMX.getOrders());
   useEffect(() => AMX.subscribe(() => setOrders(AMX.getOrders())), []);
-  useEffect(() => { localStorage.setItem('amx_panel', active); }, [active]);
+  useEffect(() => {
+    const syncHash = () => {
+      const hash = location.hash.slice(1);
+      if (tabs.includes(hash)) setActive(hash);
+    };
+    addEventListener('hashchange', syncHash);
+    return () => removeEventListener('hashchange', syncHash);
+  }, []);
+  useEffect(() => {
+    localStorage.setItem('amx_panel', active);
+    history.replaceState(null, '', `#${active}`);
+  }, [active]);
   const newCount = orders.filter(o => o.status === 'new').length;
 
   return (

@@ -18,7 +18,7 @@ function ProductDetail({ product: p, onAdd, onClose }) {
   const unit = LojaExtras.lineUnit(p, addons);
   return (
     <Overlay onClose={onClose}>
-      <div onClick={e => e.stopPropagation()} className="amx-card" style={{ width: 'min(560px, 94vw)', maxHeight: '92vh', overflow: 'auto', animation: 'amxPop .22s ease', borderRadius: 26 }}>
+      <div onClick={e => e.stopPropagation()} className="amx-card amx-product-modal" style={{ width: 'min(560px, 94vw)', maxHeight: '92vh', overflow: 'auto', animation: 'amxPop .22s ease', borderRadius: 26 }}>
         <div style={{ position: 'relative', padding: 18 }}>
           <button onClick={onClose} style={closeBtn}><Icon.x/></button>
           <div style={{ aspectRatio: '16/10' }}><ProductMedia product={p} rounded={18} showLabel={false}/></div>
