@@ -46,7 +46,7 @@ function ProductMedia({ product, className, rounded = 14, showLabel = true }) {
   const color = `var(--c-${product.category})`;
   if (product.image) {
     return <div className={'amx-media ' + (className || '')} style={{ width: '100%', height: '100%', borderRadius: rounded, overflow: 'hidden', background: '#fff' }}>
-      <img src={product.image} alt={product.name || ''} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+      <img src={product.image} alt={product.name || ''} style={{ width: '100%', height: '100%', objectFit: product.imageFit || 'cover', display: 'block', padding: product.imageFit === 'contain' ? '7%' : 0 }} />
     </div>;
   }
   return (
