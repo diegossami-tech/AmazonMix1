@@ -9,14 +9,6 @@
   const K_SEEDED = 'amx_seeded_v4';
   const K_SETTINGS = 'amx_settings_v4';
   const K_PROFILE = 'amx_profile_v4';
-  const K_PRODUCT_IMAGES = 'amx_product_images_v1';
-
-  const DEFAULT_PRODUCT_IMAGES = {
-    'Coca-Cola Lata': 'assets/products/coca-cola-lata.jpg',
-    'Coca-Cola 2L': 'assets/products/coca-cola-2l.jpg',
-    'Red Bull': 'assets/products/red-bull.jpg',
-    'Doritos Queijo': 'assets/products/doritos-queijo.png',
-  };
 
   const CATEGORIES = [
     { id: 'cerveja',    name: 'Cervejas',    color: 'var(--c-cerveja)' },
@@ -121,8 +113,6 @@
       name: r[0], category: r[1], price: r[2], oldPrice: r[3],
       rating: r[4], sold: r[5], sizeLabel: r[6], tag: r[7],
       stock: 20 + (i * 7) % 60, available: true,
-      image: DEFAULT_PRODUCT_IMAGES[r[0]] || null,
-      imageFit: DEFAULT_PRODUCT_IMAGES[r[0]] ? 'contain' : null,
     }));
     localStorage.setItem(K_PROD, JSON.stringify(prods));
 
@@ -162,21 +152,6 @@
   }
 
   if (!localStorage.getItem(K_SEEDED)) seed();
-
-  if (!localStorage.getItem(K_PRODUCT_IMAGES)) {
-    const products = (() => {
-      try { return JSON.parse(localStorage.getItem(K_PROD)) || []; }
-      catch (e) { return []; }
-    })();
-    products.forEach(p => {
-      if (!p.image && DEFAULT_PRODUCT_IMAGES[p.name]) {
-        p.image = DEFAULT_PRODUCT_IMAGES[p.name];
-        p.imageFit = 'contain';
-      }
-    });
-    localStorage.setItem(K_PROD, JSON.stringify(products));
-    localStorage.setItem(K_PRODUCT_IMAGES, '1');
-  }
 
   function read(k, def) { try { return JSON.parse(localStorage.getItem(k)) || def; } catch (e) { return def; } }
   function write(k, v) { localStorage.setItem(k, JSON.stringify(v)); emit(); }
@@ -231,7 +206,7 @@
     saveProfile(p) { localStorage.setItem(K_PROFILE, JSON.stringify(p)); },
     validateCoupon(code) { const c = COUPONS[(code||'').trim().toUpperCase()]; return c ? { code: code.trim().toUpperCase(), ...c } : null; },
 
-    resetAll() { [K_SEEDED, K_PROD, K_ORDERS, K_SETTINGS, K_PRODUCT_IMAGES].forEach(k => localStorage.removeItem(k)); seed(); localStorage.setItem(K_PRODUCT_IMAGES, '1'); emit(); },
+    resetAll() { [K_SEEDED, K_PROD, K_ORDERS, K_SETTINGS].forEach(k => localStorage.removeItem(k)); seed(); emit(); },
     subscribe(fn) { listeners.push(fn); return () => { listeners = listeners.filter(l => l !== fn); }; },
     money(n) { return 'R$ ' + Number(n).toFixed(2).replace('.', ','); },
   };

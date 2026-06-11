@@ -121,7 +121,7 @@ function KPI({ label, value, sub, delta, deltaLabel, accent }) {
       <div style={{ fontSize: 13, color: 'var(--amx-muted)', fontWeight: 600 }}>{label}</div>
       <div className="amx-kpi-value" style={{ fontSize: 29, fontWeight: 800, letterSpacing: '-.03em', marginTop: 8, color: accent || 'var(--amx-ink)' }}>{value}</div>
       {delta !== undefined ? (
-        <div className="amx-kpi-delta" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginTop: 10, fontSize: 12.5, fontWeight: 700, padding: '4px 9px', borderRadius: 999, background: delta >= 0 ? 'var(--amx-green-50)' : '#FCEBE7', color: delta >= 0 ? 'var(--amx-green)' : 'var(--amx-red)' }}>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginTop: 10, fontSize: 12.5, fontWeight: 700, padding: '4px 9px', borderRadius: 999, background: delta >= 0 ? 'var(--amx-green-50)' : '#FCEBE7', color: delta >= 0 ? 'var(--amx-green)' : 'var(--amx-red)' }}>
           {delta >= 0 ? '▲' : '▼'} {Math.abs(delta).toFixed(0)}% {deltaLabel}
         </div>
       ) : sub ? <div style={{ fontSize: 12.5, color: 'var(--amx-faint)', marginTop: 10, fontWeight: 600 }}>{sub}</div> : null}
@@ -134,20 +134,20 @@ function RevenueChart({ series, title, subtitle, total }) {
   const thin = series.length > 12;
   return (
     <PShell.Card style={{ flex: 2 }}>
-      <div className="amx-chart-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, marginBottom: 20 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
         <div><h3 style={{ fontSize: 18, fontWeight: 800 }}>{title}</h3><div style={{ fontSize: 13, color: 'var(--amx-muted)', marginTop: 3 }}>{subtitle}</div></div>
         <div className="amx-pill" style={{ background: 'var(--amx-bg-2)', color: 'var(--amx-ink-2)' }}>Total {AMX.money(total)}</div>
       </div>
       <div className="amx-chart-scroll">
-        <div className="amx-chart-inner" style={{ display: 'flex', alignItems: 'flex-end', gap: thin ? 4 : 12, height: 180 }}>
-          {series.map((s) => (
-            <div key={s.key} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, height: '100%', justifyContent: 'flex-end', minWidth: 0 }}>
-              {!thin && <div style={{ fontSize: 11, fontWeight: 700, color: s.highlight ? 'var(--amx-orange-600)' : 'var(--amx-faint)', whiteSpace: 'nowrap' }}>{s.rev > 0 ? AMX.money(s.rev).replace('R$ ', '') : ''}</div>}
-              <div title={AMX.money(s.rev)} style={{ width: '100%', maxWidth: thin ? 18 : 46, height: `${(s.rev / max) * 100}%`, minHeight: s.rev > 0 ? 6 : 3, borderRadius: '8px 8px 4px 4px', background: s.highlight ? 'var(--amx-orange)' : s.rev > 0 ? 'color-mix(in oklab, var(--amx-orange) 38%, var(--amx-bg-2))' : 'var(--amx-bg-2)', transition: 'height .4s ease' }}/>
-              <div style={{ fontSize: 11.5, fontWeight: 700, color: 'var(--amx-muted)', textTransform: 'capitalize', height: 14, whiteSpace: 'nowrap' }}>{s.showLabel ? s.label : ''}</div>
-            </div>
-          ))}
-        </div>
+      <div className="amx-chart-inner" style={{ display: 'flex', alignItems: 'flex-end', gap: thin ? 4 : 12, height: 180 }}>
+        {series.map((s) => (
+          <div key={s.key} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, height: '100%', justifyContent: 'flex-end', minWidth: 0 }}>
+            {!thin && <div style={{ fontSize: 11, fontWeight: 700, color: s.highlight ? 'var(--amx-orange-600)' : 'var(--amx-faint)', whiteSpace: 'nowrap' }}>{s.rev > 0 ? AMX.money(s.rev).replace('R$ ', '') : ''}</div>}
+            <div title={AMX.money(s.rev)} style={{ width: '100%', maxWidth: thin ? 18 : 46, height: `${(s.rev / max) * 100}%`, minHeight: s.rev > 0 ? 6 : 3, borderRadius: '8px 8px 4px 4px', background: s.highlight ? 'var(--amx-orange)' : s.rev > 0 ? 'color-mix(in oklab, var(--amx-orange) 38%, var(--amx-bg-2))' : 'var(--amx-bg-2)', transition: 'height .4s ease' }}/>
+            <div style={{ fontSize: 11.5, fontWeight: 700, color: 'var(--amx-muted)', textTransform: 'capitalize', height: 14, whiteSpace: 'nowrap' }}>{s.showLabel ? s.label : ''}</div>
+          </div>
+        ))}
+      </div>
       </div>
     </PShell.Card>
   );
@@ -233,14 +233,14 @@ function RecentOrders({ recent, goPedidos }) {
       {recent.length === 0 && <div style={{ fontSize: 13.5, color: 'var(--amx-faint)', padding: '20px 0' }}>Nenhum pedido neste período.</div>}
       <div style={{ display: 'flex', flexDirection: 'column' }}>
         {recent.slice(0, 6).map((o, i) => (
-          <div key={o.id} className="amx-recent-row" style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '11px 0', borderTop: i ? '1px solid var(--amx-line)' : 'none' }}>
+          <div key={o.id} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '11px 0', borderTop: i ? '1px solid var(--amx-line)' : 'none' }}>
             <div style={{ width: 40, height: 40, borderRadius: 999, background: 'var(--amx-bg-2)', display: 'grid', placeItems: 'center', fontWeight: 800, color: 'var(--amx-ink-2)', flex: 'none' }}>{o.customer[0]}</div>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontWeight: 700, fontSize: 14 }}>{o.customer}</div>
               <div style={{ fontSize: 12, color: 'var(--amx-muted)' }} className="amx-mono">{o.id} · {new Date(o.createdAt).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</div>
             </div>
             <PShell.StatusBadge status={o.status} dot/>
-            <div className="amx-recent-total" style={{ fontWeight: 800, fontSize: 15, width: 90, textAlign: 'right' }}>{AMX.money(o.total)}</div>
+            <div style={{ fontWeight: 800, fontSize: 15, width: 90, textAlign: 'right' }}>{AMX.money(o.total)}</div>
           </div>
         ))}
       </div>

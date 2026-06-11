@@ -37,7 +37,7 @@ function ProductPreview({ f, onPickImage, onClearImage }) {
   const price = Number(f.price) || 0;
   const oldP = f.oldPrice ? Number(f.oldPrice) : null;
   return (
-    <div className="amx-product-preview" style={{ position: 'sticky', top: 0 }}>
+    <div style={{ position: 'sticky', top: 0 }}>
       <label className="amx-label">Como aparece na loja <span style={{ fontWeight: 500, color: 'var(--amx-faint)' }}>· clique na foto para enviar</span></label>
       <div className="amx-card" style={{ overflow: 'hidden', borderRadius: 18, boxShadow: 'var(--sh-md)' }}>
         <div onClick={() => ref.current.click()} style={{ position: 'relative', aspectRatio: '1/1', padding: 10, cursor: 'pointer' }}>
@@ -86,24 +86,24 @@ function ProductForm({ initial, onClose, onSaved }) {
 
   return (
     <LojaCart.Overlay onClose={onClose}>
-      <div onClick={e => e.stopPropagation()} className="amx-card amx-product-modal" style={{ width: 'min(900px, 96vw)', maxHeight: '92vh', overflow: 'auto', borderRadius: 24, animation: 'amxPop .2s ease', boxShadow: 'var(--sh-lg)' }}>
-        <div className="amx-product-form-head" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px 26px', borderBottom: '1px solid var(--amx-line)', position: 'sticky', top: 0, background: 'var(--amx-card)', zIndex: 3 }}>
+      <div onClick={e => e.stopPropagation()} className="amx-card" style={{ width: 'min(900px, 96vw)', maxHeight: '92vh', overflow: 'auto', borderRadius: 24, animation: 'amxPop .2s ease', boxShadow: 'var(--sh-lg)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px 26px', borderBottom: '1px solid var(--amx-line)', position: 'sticky', top: 0, background: 'var(--amx-card)', zIndex: 3 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <span style={{ width: 40, height: 40, borderRadius: 12, background: 'var(--amx-orange-50)', color: 'var(--amx-orange-600)', display: 'grid', placeItems: 'center' }}>{initial?.id ? <Icon.edit/> : <Icon.plus/>}</span>
             <div>
               <h2 style={{ fontSize: 20, fontWeight: 800, lineHeight: 1.1 }}>{initial?.id ? 'Editar produto' : 'Novo produto'}</h2>
-              <div className="amx-form-subtitle" style={{ fontSize: 12.5, color: 'var(--amx-muted)' }}>Preencha os dados — a pré-visualização atualiza em tempo real</div>
+              <div style={{ fontSize: 12.5, color: 'var(--amx-muted)' }}>Preencha os dados — a pré-visualização atualiza em tempo real</div>
             </div>
           </div>
           <button onClick={onClose} style={{ width: 38, height: 38, borderRadius: 999, background: 'var(--amx-bg-2)', display: 'grid', placeItems: 'center' }}><Icon.x/></button>
         </div>
 
-        <div style={{ padding: 26, display: 'grid', gridTemplateColumns: '300px 1fr', gap: 24, alignItems: 'start' }} className="amx-formgrid amx-product-form-body">
+        <div style={{ padding: 26, display: 'grid', gridTemplateColumns: '300px 1fr', gap: 24, alignItems: 'start' }} className="amx-formgrid">
           <ProductPreview f={f} onPickImage={v => set('image', v)} onClearImage={() => set('image', null)} />
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <SubPanel title="Informações">
-              <div className="amx-product-form-fields" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
                 <FieldP label="Nome do produto" span><input className="amx-input" value={f.name} onChange={e => set('name', e.target.value)} placeholder="Ex: Coca-Cola Lata"/></FieldP>
                 <FieldP label="Categoria">
                   <select className="amx-input" value={f.category} onChange={e => set('category', e.target.value)}>
@@ -115,7 +115,7 @@ function ProductForm({ initial, onClose, onSaved }) {
             </SubPanel>
 
             <SubPanel title="Preço & estoque">
-              <div className="amx-product-form-fields" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 14 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 14 }}>
                 <PriceInput label="Preço de venda" value={f.price} onChange={v => set('price', v)} accent="var(--amx-orange-700)"/>
                 <PriceInput label="Preço antigo" hint="opcional" value={f.oldPrice} onChange={v => set('oldPrice', v)}/>
                 <div>
@@ -149,9 +149,9 @@ function ProductForm({ initial, onClose, onSaved }) {
           </div>
         </div>
 
-        <div className="amx-product-form-foot" style={{ display: 'flex', gap: 10, padding: '18px 26px', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--amx-line)', position: 'sticky', bottom: 0, background: 'var(--amx-card)' }}>
+        <div style={{ display: 'flex', gap: 10, padding: '18px 26px', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--amx-line)', position: 'sticky', bottom: 0, background: 'var(--amx-card)' }}>
           <span style={{ fontSize: 12.5, color: valid ? 'var(--amx-muted)' : 'var(--amx-faint)' }}>{valid ? 'Tudo certo para salvar' : 'Informe ao menos nome e preço'}</span>
-          <div className="amx-product-form-actions" style={{ display: 'flex', gap: 10 }}>
+          <div style={{ display: 'flex', gap: 10 }}>
             <button className="amx-btn amx-btn--ghost" onClick={onClose}>Cancelar</button>
             <button className="amx-btn amx-btn--primary" disabled={!valid} onClick={save}><Icon.check/> Salvar produto</button>
           </div>
@@ -204,10 +204,10 @@ function Produtos() {
                 <div className="amx-mono" style={{ fontSize: 11.5, color: 'var(--amx-faint)' }}>{p.sizeLabel}</div>
               </div>
             </div>
-            <span className="amx-pcat" style={{ fontSize: 13.5, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 6 }}><CatGlyph id={p.category} size={15} color={`var(--c-${p.category})`}/> {AMX.catName(p.category)}</span>
-            <span className="amx-pprice" style={{ fontWeight: 800, fontSize: 14.5 }}>{AMX.money(p.price)}</span>
-            <span className="amx-pstock" style={{ fontSize: 14, fontWeight: 700, color: p.stock <= 5 ? 'var(--amx-red)' : 'var(--amx-ink-2)' }}>{p.stock} un</span>
-            <div className="amx-pactions" style={{ display: 'flex', gap: 6, justifyContent: 'flex-end' }}>
+            <span style={{ fontSize: 13.5, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 6 }}><CatGlyph id={p.category} size={15} color={`var(--c-${p.category})`}/> {AMX.catName(p.category)}</span>
+            <span style={{ fontWeight: 800, fontSize: 14.5 }}>{AMX.money(p.price)}</span>
+            <span style={{ fontSize: 14, fontWeight: 700, color: p.stock <= 5 ? 'var(--amx-red)' : 'var(--amx-ink-2)' }}>{p.stock} un</span>
+            <div style={{ display: 'flex', gap: 6, justifyContent: 'flex-end' }}>
               <button onClick={() => toggleAvail(p)} title={p.available ? 'Ocultar' : 'Mostrar'} style={iconBtn(p.available ? 'var(--amx-green-50)' : 'var(--amx-bg-2)', p.available ? 'var(--amx-green)' : 'var(--amx-faint)')}>{p.available ? <Icon.check width={16} height={16}/> : <Icon.x width={16} height={16}/>}</button>
               <button onClick={() => setEditing(p)} style={iconBtn('var(--amx-bg-2)', 'var(--amx-ink-2)')}><Icon.edit/></button>
               <button onClick={() => del(p)} style={iconBtn('#FCEBE7', 'var(--amx-red)')}><Icon.trash/></button>

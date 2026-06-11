@@ -2,7 +2,7 @@
 
 function Segmented({ options, value, onChange }) {
   return (
-    <div className="amx-segmented" style={{ display: 'inline-flex', background: 'var(--amx-bg-2)', borderRadius: 999, padding: 4, gap: 2 }}>
+    <div style={{ display: 'inline-flex', background: 'var(--amx-bg-2)', borderRadius: 999, padding: 4, gap: 2 }}>
       {options.map(o => (
         <button key={o.id} onClick={() => onChange(o.id)} style={{
           padding: '9px 16px', borderRadius: 999, fontWeight: 700, fontSize: 13.5,
@@ -20,7 +20,7 @@ function Field({ label, children, span }) {
 
 function PayOption({ active, onClick, icon, title, sub }) {
   return (
-    <button className="amx-pay-option" onClick={onClick} style={{
+    <button onClick={onClick} style={{
       display: 'flex', alignItems: 'center', gap: 13, padding: '14px 16px', borderRadius: 16, width: '100%', textAlign: 'left',
       background: 'var(--amx-card)', boxShadow: active ? 'inset 0 0 0 2px var(--amx-orange), var(--sh-sm)' : 'inset 0 0 0 1.5px var(--amx-line-2)', transition: 'all .15s',
     }}>
@@ -99,22 +99,22 @@ function Checkout({ cart, products, settings, onClose, onSuccess }) {
     <LojaCart.Overlay onClose={onClose} align="stretch">
       <div onClick={e => e.stopPropagation()} style={{ width: '100%', background: 'var(--amx-bg)', overflow: 'auto', animation: 'amxFadeUp .25s ease' }}>
         <div style={{ position: 'sticky', top: 0, zIndex: 5, background: 'color-mix(in oklab, var(--amx-bg) 88%, transparent)', backdropFilter: 'blur(12px)', borderBottom: '1px solid var(--amx-line)' }}>
-          <div className="amx-checkout-head" style={{ maxWidth: 1080, margin: '0 auto', padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 14 }}>
+          <div style={{ maxWidth: 1080, margin: '0 auto', padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 14 }}>
             <button onClick={onClose} className="amx-btn amx-btn--ghost" style={{ padding: '10px 14px' }}><Icon.back/> Voltar</button>
             <Catalog.Logo size="sm"/>
-            <div style={{ marginLeft: 'auto', fontSize: 13, fontWeight: 700, color: 'var(--amx-muted)' }} className="amx-mono amx-checkout-secure">CHECKOUT SEGURO 🔒</div>
+            <div style={{ marginLeft: 'auto', fontSize: 13, fontWeight: 700, color: 'var(--amx-muted)' }} className="amx-mono">CHECKOUT SEGURO 🔒</div>
           </div>
         </div>
 
         {!settings.open && <div style={{ maxWidth: 1080, margin: '16px auto 0', padding: '0 20px' }}><div style={{ background: 'var(--amx-ink)', color: '#fff', borderRadius: 14, padding: '12px 16px', fontSize: 13.5, fontWeight: 600 }}>🌙 A loja está fechada agora ({settings.hours}). Você pode revisar o pedido, mas só dá pra finalizar quando reabrirmos.</div></div>}
 
-        <div style={{ maxWidth: 1080, margin: '0 auto', padding: '26px 20px 60px', display: 'grid', gridTemplateColumns: 'minmax(0,1.5fr) minmax(0,1fr)', gap: 26, alignItems: 'start' }} className="amx-checkout-grid amx-checkout-body">
+        <div style={{ maxWidth: 1080, margin: '0 auto', padding: '26px 20px 60px', display: 'grid', gridTemplateColumns: 'minmax(0,1.5fr) minmax(0,1fr)', gap: 26, alignItems: 'start' }} className="amx-checkout-grid">
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <Section n="1" title="Seus dados">
               <div style={{ marginBottom: 16 }}>
                 <Segmented value={mode} onChange={setMode} options={[{ id: 'guest', label: 'Continuar sem cadastro' }, { id: 'account', label: 'Criar conta' }]}/>
               </div>
-              <div className="amx-checkout-fields" style={grid2}>
+              <div style={grid2}>
                 <Field label="Nome completo"><input className="amx-input" value={name} onChange={e => setName(e.target.value)} placeholder="Ex: Maria Silva"/></Field>
                 <Field label="WhatsApp / Telefone"><input className="amx-input" value={phone} onChange={e => setPhone(e.target.value)} placeholder="(00) 00000-0000"/></Field>
                 {mode === 'account' && <>
@@ -126,7 +126,7 @@ function Checkout({ cart, products, settings, onClose, onSuccess }) {
             </Section>
 
             <Section n="2" title="Endereço de entrega">
-              <div className="amx-checkout-fields" style={grid2}>
+              <div style={grid2}>
                 <Field label="CEP"><input className="amx-input" value={cep} onChange={e => setCep(e.target.value)} placeholder="00000-000"/></Field>
                 <Field label="Bairro"><input className="amx-input" value={bairro} onChange={e => setBairro(e.target.value)} placeholder="Centro"/></Field>
                 <Field label="Rua / Avenida" span><input className="amx-input" value={street} onChange={e => setStreet(e.target.value)} placeholder="Rua das Palmeiras"/></Field>
@@ -146,13 +146,13 @@ function Checkout({ cart, products, settings, onClose, onSuccess }) {
               </div>
               <div style={{ marginTop: 14 }}>
                 {pay === 'pix' && (
-                <div className="amx-pix-box" style={{ display: 'flex', gap: 16, alignItems: 'center', background: 'var(--amx-card)', borderRadius: 16, padding: 16, boxShadow: 'var(--sh-sm)' }}>
-                    <div className="amx-pix-code" style={{ width: 92, height: 92, borderRadius: 12, flex: 'none', background: 'repeating-conic-gradient(var(--amx-ink) 0 25%, #fff 0 50%) 0 0/14px 14px', boxShadow: 'inset 0 0 0 4px #fff' }}/>
+                  <div style={{ display: 'flex', gap: 16, alignItems: 'center', background: 'var(--amx-card)', borderRadius: 16, padding: 16, boxShadow: 'var(--sh-sm)' }}>
+                    <div style={{ width: 92, height: 92, borderRadius: 12, flex: 'none', background: 'repeating-conic-gradient(var(--amx-ink) 0 25%, #fff 0 50%) 0 0/14px 14px', boxShadow: 'inset 0 0 0 4px #fff' }}/>
                     <div><div style={{ fontWeight: 700, fontSize: 14.5 }}>QR Code gerado ao confirmar</div><div style={{ fontSize: 13, color: 'var(--amx-muted)', marginTop: 4 }}>Escaneie no app do banco — confirmação automática em segundos.</div></div>
                   </div>
                 )}
                 {pay === 'card' && (
-                  <div className="amx-checkout-fields" style={grid2}>
+                  <div style={grid2}>
                     <Field label="Número do cartão" span><input className="amx-input" placeholder="0000 0000 0000 0000"/></Field>
                     <Field label="Validade"><input className="amx-input" placeholder="MM/AA"/></Field>
                     <Field label="CVV"><input className="amx-input" placeholder="123"/></Field>
@@ -166,7 +166,7 @@ function Checkout({ cart, products, settings, onClose, onSuccess }) {
             </Section>
           </div>
 
-          <div className="amx-checkout-summary" style={{ position: 'sticky', top: 88 }}>
+          <div style={{ position: 'sticky', top: 88 }}>
             <div className="amx-card" style={{ padding: 20, borderRadius: 20 }}>
               <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 14 }}>Resumo do pedido</h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10, maxHeight: 220, overflow: 'auto', marginBottom: 14 }}>
@@ -179,7 +179,6 @@ function Checkout({ cart, products, settings, onClose, onSuccess }) {
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: 13, fontWeight: 600, lineHeight: 1.15 }}>{p.name}</div>
                       {l.addons && l.addons.length > 0 && <div style={{ fontSize: 11, color: 'var(--amx-muted)' }}>+ {l.addons.map(a => a.name).join(', ')}</div>}
-                      {l.comboName && <div style={{ fontSize: 11, color: 'var(--amx-green)', fontWeight: 700 }}>{l.comboName}</div>}
                     </div>
                     <div style={{ fontSize: 13.5, fontWeight: 700 }}>{AMX.money(LojaExtras.lineUnit(p, l.addons, l.unitDiscount) * l.qty)}</div>
                   </div>
@@ -215,7 +214,7 @@ function Checkout({ cart, products, settings, onClose, onSuccess }) {
 
 function Section({ n, title, children }) {
   return (
-    <div className="amx-card amx-checkout-section" style={{ padding: 22, borderRadius: 20 }}>
+    <div className="amx-card" style={{ padding: 22, borderRadius: 20 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 11, marginBottom: 18 }}>
         <span style={{ width: 30, height: 30, borderRadius: 999, background: 'var(--amx-ink)', color: '#fff', display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: 14, fontFamily: 'var(--font-display)' }}>{n}</span>
         <h3 style={{ fontSize: 19, fontWeight: 800 }}>{title}</h3>
@@ -229,7 +228,7 @@ function Section({ n, title, children }) {
 function Success({ order, onClose, onTrack }) {
   return (
     <LojaCart.Overlay onClose={() => {}} align="center">
-      <div onClick={e => e.stopPropagation()} className="amx-card amx-success" style={{ width: 'min(480px, 94vw)', borderRadius: 26, padding: 34, textAlign: 'center', animation: 'amxPop .3s ease' }}>
+      <div onClick={e => e.stopPropagation()} className="amx-card" style={{ width: 'min(480px, 94vw)', borderRadius: 26, padding: 34, textAlign: 'center', animation: 'amxPop .3s ease' }}>
         <div style={{ width: 88, height: 88, borderRadius: 999, background: 'var(--amx-green-50)', display: 'grid', placeItems: 'center', margin: '0 auto 18px' }}>
           <svg viewBox="0 0 52 52" width="50" height="50"><circle cx="26" cy="26" r="24" fill="var(--amx-green)"/><path d="M16 27l7 7 14-15" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="60" style={{ animation: 'amxCheck .5s .15s ease both' }}/></svg>
         </div>
@@ -242,7 +241,7 @@ function Success({ order, onClose, onTrack }) {
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 16, marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--amx-line)' }}><b>Total</b><b style={{ color: 'var(--amx-orange-600)' }}>{AMX.money(order.total)}</b></div>
         </div>
 
-        <div className="amx-success-actions" style={{ display: 'flex', gap: 10 }}>
+        <div style={{ display: 'flex', gap: 10 }}>
           <button className="amx-btn amx-btn--primary" style={{ flex: 1, padding: 15 }} onClick={onTrack}><Icon.pin width={18} height={18}/> Acompanhar pedido</button>
           <button className="amx-btn amx-btn--ghost" style={{ padding: 15 }} onClick={onClose}>Continuar</button>
         </div>

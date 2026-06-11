@@ -16,11 +16,12 @@
     html, body { overflow-x: hidden; }
     @media (max-width: 760px){
       .wrap { width: 100%; padding-left: 16px; padding-right: 16px; }
-      header.wrap { flex-wrap: wrap; gap: 14px; }
-      .hub-grid{ grid-template-columns:1fr !important; }
-      main > .hub-card { flex-wrap: wrap; gap: 14px !important; padding: 18px !important; }
+      .hub-grid { grid-template-columns:1fr !important; }
+      header.wrap { padding-top: 18px !important; gap: 10px; flex-wrap: wrap; }
+      main.wrap { padding-top: 34px !important; }
+      main h1 { font-size: 36px !important; overflow-wrap: anywhere; }
+      main > .hub-card { align-items: flex-start !important; flex-wrap: wrap; }
       main > .hub-card > div:nth-child(2) { min-width: 220px; }
-      main h1 { font-size: 36px !important; }
     }
   </style>
 </head>
@@ -32,7 +33,7 @@
     <header class="wrap" style="padding-top:30px; display:flex; align-items:center; justify-content:space-between;">
       <div style="display:flex; align-items:center; gap:12px;">
         <div style="width:52px;height:52px;border-radius:999px;overflow:hidden;flex:none;box-shadow:0 2px 10px rgba(36,28,21,.2);background:#F4ECDD;">
-          <img src="assets/logo-amazonmix.jpg" alt="AmazonMix" style="width:100%;height:100%;object-fit:cover;display:block;">
+          <img src="assets/logo-mark.png" alt="AmazonMix" style="width:100%;height:100%;object-fit:cover;display:block;">
         </div>
         <div style="line-height:1.1;">
           <div style="display:flex;align-items:baseline;gap:3px;"><span style="font-family:var(--font-script);font-size:25px;color:var(--amx-orange-600);line-height:1;">Amazon</span><span style="font-family:var(--font-display);font-weight:800;font-size:21px;color:var(--amx-copper);letter-spacing:-.02em;">MIX</span></div>

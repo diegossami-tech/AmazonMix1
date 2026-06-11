@@ -7,7 +7,7 @@ function Logo({ size = 'md', light = false }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
       <div style={{ width: mark, height: mark, borderRadius: 999, overflow: 'hidden', flex: 'none', boxShadow: '0 2px 8px rgba(36,28,21,.18)', background: '#F4ECDD' }}>
-        <img src="assets/logo-amazonmix.jpg" alt="AmazonMix" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+        <img src="assets/logo-mark.png" alt="AmazonMix" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
       </div>
       <div style={{ lineHeight: 1 }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 3 }}>
@@ -78,16 +78,16 @@ function BotanicalMotif({ color = '#fff', opacity = 0.09 }) {
 function Hero() {
   return (
     <div style={{ maxWidth: 1180, margin: '22px auto 0', padding: '0 20px' }}>
-      <div className="amx-hero" style={{ borderRadius: 28, overflow: 'hidden', position: 'relative', background: 'linear-gradient(115deg, #16221A 0%, #1f2a20 45%, #2e2418 100%)', padding: '38px 42px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, boxShadow: 'var(--sh-md)' }}>
+      <div style={{ borderRadius: 28, overflow: 'hidden', position: 'relative', background: 'linear-gradient(115deg, #16221A 0%, #1f2a20 45%, #2e2418 100%)', padding: '38px 42px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, boxShadow: 'var(--sh-md)' }}>
         <div style={{ position: 'absolute', right: -40, top: -40, width: 300, height: 300, borderRadius: 999, background: 'radial-gradient(circle, rgba(31,122,75,.5), transparent 65%)' }} />
         <div style={{ position: 'absolute', left: 160, bottom: -80, width: 240, height: 240, borderRadius: 999, background: 'radial-gradient(circle, rgba(165,106,67,.38), transparent 68%)' }} />
         <BotanicalMotif color="#A7E0BE" opacity={0.13} />
         <div style={{ position: 'relative' }}>
           <div className="amx-pill" style={{ background: 'rgba(255,255,255,.1)', color: '#fff', marginBottom: 16, border: '1px solid rgba(255,255,255,.14)' }}><Icon.spark width={15} height={15} style={{ color: '#E9C9A8' }}/> Sabor da Amazônia, entregue geladinho</div>
-          <h1 style={{ color: '#fff', fontSize: 40, fontWeight: 800, maxWidth: 480, lineHeight: 1.02, letterSpacing: '-.02em' }}>Sua conveniência <span style={{ fontFamily: 'var(--font-script)', fontWeight: 400, color: '#7FD9A6', fontSize: 46 }}>gourmet</span>, geladinha e na sua porta.</h1>
-          <p style={{ color: 'rgba(255,255,255,.72)', fontSize: 15, marginTop: 14, maxWidth: 440 }}>Bebidas, açaí, sorvete, salgadinhos e pizza — selecionados com capricho e entregues em minutos pela AmazonMix.</p>
+          <h1 style={{ color: '#fff', fontSize: 40, fontWeight: 800, maxWidth: 480, lineHeight: 1.14, letterSpacing: '-.02em' }}>Sua conveniência <span style={{ fontFamily: 'var(--font-script)', fontWeight: 400, color: '#7FD9A6', fontSize: 46 }}>gourmet</span>, geladinha e na sua porta.</h1>
+          <p style={{ color: 'rgba(255,255,255,.72)', fontSize: 15, marginTop: 18, maxWidth: 440 }}>Bebidas, açaí, sorvete, salgadinhos e pizza — selecionados com capricho e entregues em minutos pela Amazon Mix.</p>
         </div>
-        <div className="amx-hero-media" style={{ position: 'relative', display: 'flex', gap: 12, flex: 'none' }}>
+        <div style={{ position: 'relative', display: 'flex', gap: 12, flex: 'none' }}>
           {['acai','cerveja','sorvete'].map((c, i) => (
             <div key={c} style={{ width: 98, height: 124, borderRadius: 18, overflow: 'hidden', transform: `rotate(${(i-1)*5}deg) translateY(${i===1?-8:0}px)`, boxShadow: 'var(--sh-lg)' }}>
               <ProductMedia product={{ category: c, sizeLabel: '' }} showLabel={false} rounded={0} />

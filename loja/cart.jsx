@@ -71,7 +71,7 @@ function CartDrawer({ cart, products, setQty, onClose, onCheckout }) {
         {lines.length === 0 ? (
           <div style={{ flex: 1, display: 'grid', placeItems: 'center', textAlign: 'center', padding: 30, color: 'var(--amx-muted)' }}>
             <div>
-              <div style={{ width: 84, height: 84, borderRadius: 999, overflow: 'hidden', margin: '0 auto 16px', boxShadow: 'var(--sh-md)', background: '#F4ECDD', opacity: .9 }}><img src="assets/logo-amazonmix.jpg" alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }}/></div>
+              <div style={{ width: 84, height: 84, borderRadius: 999, overflow: 'hidden', margin: '0 auto 16px', boxShadow: 'var(--sh-md)', background: '#F4ECDD', opacity: .9 }}><img src="assets/logo-mark.png" alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }}/></div>
               <div style={{ fontWeight: 700, fontSize: 16, color: 'var(--amx-ink)' }}>Sua sacola está vazia</div>
               <div style={{ fontSize: 14, marginTop: 4 }}>Que tal um açaí ou uma cerveja geladinha? 🌿</div>
             </div>

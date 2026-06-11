@@ -36,14 +36,7 @@ function App() {
       const discounted = !discountApplied && p.id === discountTarget?.id;
       const variant = discounted ? `combo:${combo.id}` : '';
       const k = LojaExtras.lineKey(p.id, [], '', variant);
-      n[k] = {
-        id: p.id,
-        qty: (n[k]?.qty || 0) + 1,
-        addons: [],
-        note: '',
-        unitDiscount: discounted ? combo.save : 0,
-        comboName: discounted ? combo.name : null,
-      };
+      n[k] = { id: p.id, qty: (n[k]?.qty || 0) + 1, addons: [], note: '', unitDiscount: discounted ? combo.save : 0, comboName: discounted ? combo.name : null };
       if (discounted) discountApplied = true;
     });
     return n;

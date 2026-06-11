@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opções de Logo — AmazonMix</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  body { background: var(--amx-bg); padding: 40px 20px 80px; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  .opt { background: var(--amx-card); border-radius: var(--r-lg); box-shadow: var(--sh-sm); padding: 0; overflow: hidden; margin-bottom: 22px; border: 1px solid var(--amx-line); }
+  .opt.rec { box-shadow: 0 0 0 2px var(--amx-orange), var(--sh-md); }
+  .opt-head { padding: 16px 22px; display:flex; align-items:center; gap:12px; border-bottom: 1px solid var(--amx-line); }
+  .opt-tag { font-size: 11px; font-weight: 800; letter-spacing: .04em; padding: 4px 10px; border-radius: 999px; background: var(--amx-bg-2); color: var(--amx-ink-2); }
+  .opt-tag.r { background: var(--amx-orange); color:#fff; }
+  .opt-name { font-family: var(--font-display); font-weight: 800; font-size: 18px; }
+  .opt-desc { font-size: 13px; color: var(--amx-muted); margin-left:auto; max-width: 460px; text-align:right; }
+  /* simulated header bar */
+  .bar { display:flex; align-items:center; gap:18px; padding: 14px 22px; background: color-mix(in oklab, var(--amx-bg) 86%, transparent); }
+  .bar .search { flex:1; height: 44px; border-radius:999px; background: var(--amx-card); box-shadow: var(--sh-sm); display:flex; align-items:center; padding:0 18px; color: var(--amx-faint); font-size:14px; }
+  .bar .cartx { height:44px; padding:0 16px; border-radius:999px; background: var(--amx-ink); color:#fff; display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px; }
+  h1 { font-size: 30px; font-weight: 800; letter-spacing:-.03em; }
+  .sub { color: var(--amx-muted); font-size: 15px; margin: 8px 0 28px; }
+  /* logo treatments */
+  .mark-img { border-radius:999px; object-fit:cover; display:block; box-shadow: 0 2px 8px rgba(36,28,21,.18); flex:none; }
+  .full-img { border-radius:999px; object-fit:cover; display:block; box-shadow: 0 3px 10px rgba(36,28,21,.2); flex:none; }
+  .wm { display:flex; flex-direction:column; line-height:1; }
+  .wm-name { font-family: var(--font-display); font-weight:800; letter-spacing:-.03em; }
+  .wm-sub { font-size:10.5px; color: var(--amx-muted); font-weight:700; letter-spacing:.02em; margin-top:4px; }
+  .splash { display:flex; gap:24px; flex-wrap:wrap; }
+  .splash > div { flex:1; min-width:240px; border-radius: var(--r-md); padding:30px; display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Tratamentos da logo</h1>
+  <p class="sub">A mesma logo, exibida de jeitos diferentes. Veja como cada um aparece no cabeçalho real do app (tamanho exato) e me diga qual você prefere.</p>
+
+  <!-- ATUAL -->
+  <div class="opt">
+    <div class="opt-head">
+      <span class="opt-tag">ATUAL</span>
+      <span class="opt-name">Logo inteira + nome repetido</span>
+      <span class="opt-desc">A logo já contém o nome, e o app escreve "AmazonMix" de novo ao lado → texto duplicado. Em 40px a ilustração vira um borrão.</span>
+    </div>
+    <div class="bar">
+      <div style="display:flex;align-items:center;gap:11px;">
+        <img src="assets/logo-amazonmix.jpg" class="mark-img" style="width:40px;height:40px;">
+        <div class="wm"><span class="wm-name" style="font-size:21px;">Amazon<span style="color:var(--amx-orange)">Mix</span></span><span class="wm-sub">conveniência gelada & rápida</span></div>
+      </div>
+      <div class="search">Buscar cerveja, açaí, sorvete…</div>
+      <div class="cartx">🛒 R$ 0,00</div>
+    </div>
+  </div>
+
+  <!-- OPÇÃO A -->
+  <div class="opt rec">
+    <div class="opt-head">
+      <span class="opt-tag r">RECOMENDADA · A</span>
+      <span class="opt-name">Medalhão + nome limpo do app</span>
+      <span class="opt-desc">Só a ilustração (recortada) como ícone + o nome em tipografia nítida. Sem texto duplicado, legível em qualquer tamanho.</span>
+    </div>
+    <div class="bar">
+      <div style="display:flex;align-items:center;gap:11px;">
+        <img src="assets/logo-mark.png" class="mark-img" style="width:42px;height:42px;">
+        <div class="wm"><span class="wm-name" style="font-size:21px;">Amazon<span style="color:var(--amx-orange)">Mix</span></span><span class="wm-sub">conveniência gelada & rápida</span></div>
+      </div>
+      <div class="search">Buscar cerveja, açaí, sorvete…</div>
+      <div class="cartx">🛒 R$ 0,00</div>
+    </div>
+  </div>
+
+  <!-- OPÇÃO B -->
+  <div class="opt">
+    <div class="opt-head">
+      <span class="opt-tag">B</span>
+      <span class="opt-name">Logo completa, maior, sem texto extra</span>
+      <span class="opt-desc">A logo carrega tudo sozinha, exibida um pouco maior e com borda limpa (sem cantos escuros). Bom se você quer a logo em destaque.</span>
+    </div>
+    <div class="bar">
+      <img src="assets/logo-circle.png" class="full-img" style="width:54px;height:54px;">
+      <div class="search">Buscar cerveja, açaí, sorvete…</div>
+      <div class="cartx">🛒 R$ 0,00</div>
+    </div>
+  </div>
+
+  <!-- OPÇÃO C -->
+  <div class="opt">
+    <div class="opt-head">
+      <span class="opt-tag">C</span>
+      <span class="opt-name">Medalhão + wordmark da própria logo</span>
+      <span class="opt-desc">Usa o lettering original "AmazonMix" recortado da sua logo (mantém a fonte pincelada). Mais fiel à marca, porém é imagem (menos flexível).</span>
+    </div>
+    <div class="bar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img src="assets/logo-mark.png" class="mark-img" style="width:42px;height:42px;">
+        <img src="assets/logo-wordmark.png" style="height:30px;display:block;">
+      </div>
+      <div class="search">Buscar cerveja, açaí, sorvete…</div>
+      <div class="cartx">🛒 R$ 0,00</div>
+    </div>
+  </div>
+
+  <!-- SPLASH / telas grandes -->
+  <h1 style="margin-top:44px;font-size:22px;">Em telas grandes (abertura, login, recibo)</h1>
+  <p class="sub">Onde há espaço, vale usar a logo completa, no tamanho que ela merece.</p>
+  <div class="splash">
+    <div style="background:var(--amx-bg-2);">
+      <img src="assets/logo-circle.png" style="width:130px;height:130px;border-radius:999px;box-shadow:var(--sh-md);">
+      <div style="font-size:13px;color:var(--amx-muted);font-weight:700;">Sobre fundo claro</div>
+    </div>
+    <div style="background:linear-gradient(150deg,var(--amx-ink),#2c2620);">
+      <img src="assets/logo-circle.png" style="width:130px;height:130px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.4);">
+      <div style="font-size:13px;color:rgba(255,255,255,.7);font-weight:700;">Sobre fundo escuro</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

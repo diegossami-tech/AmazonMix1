@@ -13,12 +13,8 @@ const TRACK_STEPS = [
 ];
 function trackIndex(status) { const i = TRACK_STEPS.findIndex(s => s.id === status); return i < 0 ? 0 : i; }
 
-function lineUnit(product, addons, unitDiscount = 0) {
-  return Math.max(0, product.price + (addons || []).reduce((s, a) => s + a.price, 0) - (unitDiscount || 0));
-}
-function lineKey(id, addons, note, variant = '') {
-  return id + '|' + (addons || []).map(a => a.id).sort().join(',') + '|' + (note || '').trim() + '|' + variant;
-}
+function lineUnit(product, addons, unitDiscount = 0) { return Math.max(0, product.price + (addons || []).reduce((s, a) => s + a.price, 0) - unitDiscount); }
+function lineKey(id, addons, note, variant = '') { return id + '|' + (addons || []).map(a => a.id).sort().join(',') + '|' + (note || '').trim() + '|' + variant; }
 
 /* ---------- adicionais ---------- */
 function AddonPicker({ category, addons, setAddons, note, setNote }) {
@@ -182,7 +178,7 @@ function ClosedBanner({ settings }) {
   if (settings.open) return null;
   return (
     <div style={{ background: 'linear-gradient(100deg, #16221A, #2e2418)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, padding: '11px 16px', fontSize: 13.5, fontWeight: 600 }}>
-      <span style={{ width: 26, height: 26, borderRadius: 999, overflow: 'hidden', flex: 'none', background: '#F4ECDD' }}><img src="assets/logo-amazonmix.jpg" alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }}/></span>
+      <span style={{ width: 26, height: 26, borderRadius: 999, overflow: 'hidden', flex: 'none', background: '#F4ECDD' }}><img src="assets/logo-mark.png" alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }}/></span>
       🌙 Estamos fechados no momento · horário <b>{settings.hours}</b>. Monte sua sacola e finalize quando reabrirmos.
     </div>
   );

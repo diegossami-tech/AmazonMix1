@@ -24,7 +24,7 @@ function Header({ deliveries, earnings }) {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
           <div style={{ width: 46, height: 46, borderRadius: 999, overflow: 'hidden', flex: 'none', boxShadow: '0 2px 8px rgba(0,0,0,.25)', background: '#F4ECDD' }}>
-            <img src="assets/logo-amazonmix.jpg" alt="AmazonMix" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+            <img src="assets/logo-mark.png" alt="AmazonMix" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
           </div>
           <div style={{ lineHeight: 1.15 }}>
             <div style={{ fontWeight: 800, fontSize: 16 }}>Olá, Diego 👋</div>

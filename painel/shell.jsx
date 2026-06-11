@@ -73,15 +73,10 @@ function MobileNav({ active, setActive, newCount }) {
         <div className="amx-catscroll" style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 6 }}>
           {items.map(it => {
             const on = active === it.id;
-            return (
-              <button key={it.id} onClick={() => setActive(it.id)} style={{
-                flex: 'none', display: 'flex', alignItems: 'center', gap: 8, padding: '9px 12px', borderRadius: 999,
-                background: on ? 'var(--amx-ink)' : 'var(--amx-bg-2)', color: on ? '#fff' : 'var(--amx-ink-2)', fontWeight: 800, fontSize: 13,
-              }}>
-                {it.icon}<span>{it.label}</span>
-                {it.badge > 0 && <span style={{ minWidth: 19, height: 19, padding: '0 5px', borderRadius: 999, background: 'var(--amx-orange)', color: '#fff', fontSize: 11, display: 'grid', placeItems: 'center' }}>{it.badge}</span>}
-              </button>
-            );
+            return <button key={it.id} onClick={() => setActive(it.id)} style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 8, padding: '9px 12px', borderRadius: 999, background: on ? 'var(--amx-ink)' : 'var(--amx-bg-2)', color: on ? '#fff' : 'var(--amx-ink-2)', fontWeight: 800, fontSize: 13 }}>
+              {it.icon}<span>{it.label}</span>
+              {it.badge > 0 && <span style={{ minWidth: 19, height: 19, padding: '0 5px', borderRadius: 999, background: 'var(--amx-orange)', color: '#fff', fontSize: 11, display: 'grid', placeItems: 'center' }}>{it.badge}</span>}
+            </button>;
           })}
         </div>
       </div>
@@ -95,7 +90,7 @@ function LojaLogo({ size = 'md' }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
       <div style={{ width: mark, height: mark, borderRadius: 999, overflow: 'hidden', flex: 'none', boxShadow: '0 2px 8px rgba(36,28,21,.18)', background: '#F4ECDD' }}>
-        <img src="assets/logo-amazonmix.jpg" alt="AmazonMix" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+        <img src="assets/logo-mark.png" alt="AmazonMix" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
       </div>
       <div style={{ lineHeight: 1.1 }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 3 }}>

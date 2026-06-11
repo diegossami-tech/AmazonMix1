@@ -33,7 +33,7 @@ function Ajustes() {
       <PShell.TopBar title="Ajustes da loja" subtitle="Controle se a loja está aceitando pedidos e as regras de entrega." />
 
       <PShell.Card style={{ marginBottom: 16 }}>
-        <div className="amx-settings-status" style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <div style={{ width: 52, height: 52, borderRadius: 14, display: 'grid', placeItems: 'center', background: s.open ? 'var(--amx-green-50)' : 'var(--amx-bg-2)', color: s.open ? 'var(--amx-green)' : 'var(--amx-faint)', fontSize: 24 }}>{s.open ? '🟢' : '🌙'}</div>
           <div style={{ flex: 1 }}>
             <h3 style={{ fontSize: 18, fontWeight: 800 }}>{s.open ? 'Loja aberta' : 'Loja fechada'}</h3>
