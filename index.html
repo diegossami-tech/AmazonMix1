@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AmazonMix — pedemix.delivery</title>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+    .hub-card { display: block; text-decoration: none; color: inherit; border-radius: 26px; overflow: hidden; background: var(--amx-card); box-shadow: var(--sh-md); transition: transform .18s ease, box-shadow .25s ease; position: relative; }
+    .hub-card:hover { transform: translateY(-5px); box-shadow: var(--sh-lg); }
+    .hub-mini { display:flex; gap:8px; }
+    .hub-mini > div { flex:1; border-radius: 12px; height: 86px; }
+    .sub { display:flex; align-items:center; gap:8px; padding: 9px 14px; border-radius:999px; background: var(--amx-bg-2); font-weight:700; font-size:13.5px; color: var(--amx-ink-2); text-decoration:none; transition: background .15s; }
+    .sub:hover { background: var(--amx-line); }
+    html, body { overflow-x: hidden; }
+    @media (max-width: 760px){
+      .wrap { width: 100%; padding-left: 16px; padding-right: 16px; }
+      header.wrap { flex-wrap: wrap; gap: 14px; }
+      .hub-grid{ grid-template-columns:1fr !important; }
+      main > .hub-card { flex-wrap: wrap; gap: 14px !important; padding: 18px !important; }
+      main > .hub-card > div:nth-child(2) { min-width: 220px; }
+      main h1 { font-size: 36px !important; }
+    }
+  </style>
+</head>
+<body>
+  <div style="min-height:100vh; display:flex; flex-direction:column; background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(31,122,75,.12), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(165,106,67,.10), transparent 55%), var(--amx-bg);">
+
+    <header class="wrap" style="padding-top:30px; display:flex; align-items:center; justify-content:space-between;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div style="width:52px;height:52px;border-radius:999px;overflow:hidden;flex:none;box-shadow:0 2px 10px rgba(36,28,21,.2);background:#F4ECDD;">
+          <img src="assets/logo-amazonmix.jpg" alt="AmazonMix" style="width:100%;height:100%;object-fit:cover;display:block;">
+        </div>
+        <div style="line-height:1.1;">
+          <div style="display:flex;align-items:baseline;gap:3px;"><span style="font-family:var(--font-script);font-size:25px;color:var(--amx-orange-600);line-height:1;">Amazon</span><span style="font-family:var(--font-display);font-weight:800;font-size:21px;color:var(--amx-copper);letter-spacing:-.02em;">MIX</span></div>
+          <div style="font-size:11px;color:var(--amx-muted);font-weight:700;letter-spacing:.05em;margin-top:4px;text-transform:uppercase;">Conveniência Gourmet</div>
+        </div>
+      </div>
+      <div class="amx-pill" style="background:var(--amx-card);box-shadow:var(--sh-sm);color:var(--amx-ink-2);font-weight:700;">
+        🌐 pedemix.delivery
+      </div>
+    </header>
+
+    <main class="wrap" style="flex:1; display:flex; flex-direction:column; justify-content:center; padding-top:46px; padding-bottom:50px;">
+      <div style="max-width:660px; margin-bottom:36px;">
+        <div class="amx-pill" style="background:var(--amx-card);box-shadow:var(--sh-sm);margin-bottom:18px;">🌿 Sabor da Amazônia, entregue geladinho</div>
+        <h1 style="font-size:46px;font-weight:800;letter-spacing:-.035em;line-height:1.02;">A conveniência gourmet,<br><span style="color:var(--amx-orange-600);">do balcão ao cliente.</span></h1>
+        <p style="font-size:16.5px;color:var(--amx-ink-2);margin-top:16px;line-height:1.55;max-width:560px;">
+          Bebidas, açaí, sorvete, salgadinhos e pizza — com loja para o cliente, painel completo para gerir vendas e separar pedidos, e app do entregador. Tudo conectado em tempo real em <b>pedemix.delivery</b>.
+        </p>
+      </div>
+
+      <div class="hub-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+        <!-- Loja -->
+        <a href="loja.html" class="hub-card">
+          <div style="padding:26px 26px 0;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="amx-pill" style="background:var(--amx-orange-50);color:var(--amx-orange-700);">PARA O CLIENTE</span>
+              <span style="color:var(--amx-orange);transform:rotate(-45deg);"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+            </div>
+            <h2 style="font-size:27px;font-weight:800;margin-top:16px;">Loja online</h2>
+            <p style="font-size:14.5px;color:var(--amx-muted);margin-top:8px;line-height:1.5;">Catálogo com fotos, busca, combos, carrinho, cupom e checkout (Pix, cartão ou dinheiro).</p>
+          </div>
+          <div style="padding:20px 26px 26px;">
+            <div class="hub-mini">
+              <div style="background:linear-gradient(150deg,#D9E8DC,#F1F6EE);"></div>
+              <div style="background:linear-gradient(150deg,#EADFD0,#F8F1E6);"></div>
+              <div style="background:linear-gradient(150deg,#E2D6E8,#F4EEF6);"></div>
+              <div style="background:linear-gradient(150deg,#EAD7CC,#F8EFE8);"></div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Painel -->
+        <a href="painel.html" class="hub-card" style="background:linear-gradient(150deg,var(--amx-ink),#2c2620);color:#fff;">
+          <div style="padding:26px 26px 0;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="amx-pill" style="background:rgba(255,255,255,.12);color:#fff;">PARA A LOJA</span>
+              <span style="color:var(--amx-orange);transform:rotate(-45deg);"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+            </div>
+            <h2 style="font-size:27px;font-weight:800;margin-top:16px;">Painel admin</h2>
+            <p style="font-size:14.5px;color:rgba(255,255,255,.66);margin-top:8px;line-height:1.5;">Acompanhe vendas, separe pedidos em tempo real, cadastre produtos com foto e ajuste a loja.</p>
+          </div>
+          <div style="padding:20px 26px 26px;display:flex;gap:10px;flex-wrap:wrap;">
+            <span class="sub" style="background:rgba(255,255,255,.1);color:#fff;">📊 Vendas</span>
+            <span class="sub" style="background:rgba(255,255,255,.1);color:#fff;">📦 Separação</span>
+            <span class="sub" style="background:rgba(255,255,255,.1);color:#fff;">🏷️ Produtos</span>
+          </div>
+        </a>
+      </div>
+
+      <a href="entregador.html" class="hub-card" style="margin-top:20px;display:flex;align-items:center;gap:22px;padding:22px 26px;">
+        <div style="width:58px;height:58px;border-radius:16px;background:var(--amx-orange-50);display:grid;place-items:center;font-size:30px;flex:none;">🛵</div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <h2 style="font-size:22px;font-weight:800;">App do entregador</h2>
+            <span class="amx-pill" style="background:var(--amx-bg-2);color:var(--amx-ink-2);font-size:11px;">MOBILE</span>
+          </div>
+          <p style="font-size:14px;color:var(--amx-muted);margin-top:5px;line-height:1.5;">Fila de entregas, endereço com mapa, telefone e WhatsApp do cliente, valor a cobrar e confirmação de entrega.</p>
+        </div>
+        <span style="color:var(--amx-orange);transform:rotate(-45deg);flex:none;"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+      </a>
+
+      <p style="text-align:center;font-size:13px;color:var(--amx-faint);margin-top:26px;">
+        pedemix.delivery · dados compartilhados entre loja, painel e entregador — faça um pedido e veja-o fluir pela separação, vendas e entrega.
+      </p>
+    </main>
+  </div>
+</body>
+</html>

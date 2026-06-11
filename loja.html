@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AmazonMix — Loja · pedemix.delivery</title>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    .amx-prod { transition: transform .16s ease, box-shadow .2s ease; }
+    .amx-prod:hover { transform: translateY(-3px); box-shadow: var(--sh-md); }
+    .amx-add-btn:hover { transform: scale(1.08); }
+    .amx-addr:hover { box-shadow: var(--sh-md); }
+    .amx-catscroll::-webkit-scrollbar { height: 0; }
+    html, body { overflow-x: hidden; }
+    @media (max-width: 960px) {
+      .amx-checkout-grid { grid-template-columns: 1fr !important; }
+      .amx-search-wrap { display: none; }
+      .amx-orders-lbl { display: none; }
+    }
+    @media (max-width: 760px) {
+      .amx-hero { padding: 26px 22px !important; }
+      .amx-hero h1 { font-size: 30px !important; }
+      .amx-hero-media { display: none !important; }
+      .amx-combo-card { min-width: 0 !important; }
+    }
+    @media (max-width: 620px) {
+      .amx-addr { display: none !important; }
+      .amx-store-head { padding: 12px !important; gap: 10px !important; }
+      .amx-store-head .amx-btn { padding: 10px 12px !important; }
+      .amx-panel-link { bottom: 86px !important; left: 12px !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="shared/store.js"></script>
+  <script type="text/babel" src="loja/ui.jsx"></script>
+  <script type="text/babel" src="loja/catalog.jsx"></script>
+  <script type="text/babel" src="loja/cart.jsx"></script>
+  <script type="text/babel" src="loja/extras.jsx"></script>
+  <script type="text/babel" src="loja/checkout.jsx"></script>
+  <script type="text/babel" src="loja/app.jsx"></script>
+</body>
+</html>

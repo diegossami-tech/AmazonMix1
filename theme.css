@@ -1,0 +1,160 @@
+/* ============================================================
+   AmazonMix — pedemix.delivery — Design tokens (Gourmet Amazônico)
+   Paleta extraída da logo: verde-floresta + marrom/cobre + creme
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Space+Mono:wght@400;700&family=Yellowtail&display=swap');
+
+:root {
+  /* Brand — verde-floresta (primário) */
+  --amx-orange:      #1F7A4B;
+  --amx-orange-600:  #176139;
+  --amx-orange-700:  #0F4A2B;
+  --amx-orange-50:   #E9F2EB;
+  --amx-orange-100:  #D4E6D9;
+
+  /* Cobre / sépia (acento gourmet) */
+  --amx-copper:      #A56A43;
+  --amx-copper-600:  #8A5535;
+  --amx-copper-50:   #F3E9E0;
+
+  /* Ink / neutrals (marrom quente) */
+  --amx-ink:    #241C15;
+  --amx-ink-2:  #4F463B;
+  --amx-muted:  #8C8173;
+  --amx-faint:  #B8AC9A;
+
+  /* Surfaces (creme da logo) */
+  --amx-bg:     #F4ECDD;
+  --amx-bg-2:   #EBE1CE;
+  --amx-card:   #FFFDF8;
+  --amx-line:   #E6DAC6;
+  --amx-line-2: #DACDB4;
+
+  /* Support */
+  --amx-green:   #1F8A4F;
+  --amx-green-50:#E5F3EA;
+  --amx-red:     #C0492E;
+  --amx-amber:   #C98A1E;
+  --amx-blue:    #2E7D8F;
+
+  /* Category tints (gourmet, quentes/naturais) */
+  --c-cerveja:    #B07A1E;
+  --c-refri:      #C0492E;
+  --c-energetico: #6E4A86;
+  --c-agua:       #2E7D8F;
+  --c-sorvete:    #C16B86;
+  --c-acai:       #6A3D7A;
+  --c-salgadinho: #C0892E;
+  --c-pizza:      #BD5A36;
+  --c-doces:      #B5503E;
+
+  /* Radii */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 30px;
+  --r-pill: 999px;
+
+  /* Shadow */
+  --sh-sm: 0 1px 2px rgba(36,28,21,.05), 0 1px 1px rgba(36,28,21,.03);
+  --sh-md: 0 8px 24px rgba(36,28,21,.07), 0 2px 6px rgba(36,28,21,.04);
+  --sh-lg: 0 22px 60px rgba(36,28,21,.13), 0 8px 20px rgba(36,28,21,.06);
+  --sh-orange: 0 10px 26px rgba(31,122,75,.28);
+
+  /* Type */
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+  --font-script: 'Yellowtail', cursive;
+}
+
+/* subtle paper grain over everything (decorative, non-interactive) */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: .04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--amx-ink);
+  background: var(--amx-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--amx-orange); color: #fff; }
+
+h1,h2,h3,h4 { font-family: var(--font-display); margin: 0; letter-spacing: -0.02em; line-height: 1.05; }
+
+button { font-family: var(--font-body); cursor: pointer; border: none; background: none; }
+input, textarea, select { font-family: var(--font-body); }
+
+/* Scrollbar */
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: var(--amx-line-2); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+*::-webkit-scrollbar-thumb:hover { background: var(--amx-faint); background-clip: padding-box; }
+
+/* Reusable atoms ------------------------------------------------ */
+.amx-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: var(--r-pill);
+  font-size: 13px; font-weight: 600;
+}
+
+.amx-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  font-family: var(--font-body); font-weight: 700; font-size: 15px;
+  padding: 13px 20px; border-radius: var(--r-pill);
+  transition: transform .12s ease, box-shadow .2s ease, background .2s ease, opacity .2s;
+  white-space: nowrap; user-select: none;
+}
+.amx-btn:active { transform: translateY(1px) scale(.99); }
+.amx-btn--primary { background: var(--amx-orange); color: #fff; box-shadow: var(--sh-orange); }
+.amx-btn--primary:hover { background: var(--amx-orange-600); }
+.amx-btn--dark { background: var(--amx-ink); color: #fff; }
+.amx-btn--dark:hover { background: #000; }
+.amx-btn--ghost { background: var(--amx-bg-2); color: var(--amx-ink); }
+.amx-btn--ghost:hover { background: var(--amx-line); }
+.amx-btn--outline { background: transparent; color: var(--amx-ink); box-shadow: inset 0 0 0 1.5px var(--amx-line-2); }
+.amx-btn--outline:hover { box-shadow: inset 0 0 0 1.5px var(--amx-ink); }
+.amx-btn--block { width: 100%; }
+.amx-btn[disabled] { opacity: .45; pointer-events: none; }
+
+.amx-card {
+  background: var(--amx-card);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-sm);
+}
+
+.amx-input {
+  width: 100%; padding: 13px 15px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--amx-line-2);
+  background: var(--amx-card);
+  font-size: 15px; color: var(--amx-ink);
+  transition: border-color .15s, box-shadow .15s;
+  outline: none;
+}
+.amx-input::placeholder { color: var(--amx-faint); }
+.amx-input:focus { border-color: var(--amx-orange); box-shadow: 0 0 0 4px var(--amx-orange-50); }
+
+.amx-label { display:block; font-size: 13px; font-weight: 700; color: var(--amx-ink-2); margin-bottom: 7px; }
+
+.amx-mono { font-family: var(--font-mono); }
+
+/* fade/scale enter */
+@keyframes amxFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes amxPop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+@keyframes amxSlideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes amxOverlay { from { opacity: 0; } to { opacity: 1; } }
+@keyframes amxSpin { to { transform: rotate(360deg); } }
+@keyframes amxCheck { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
